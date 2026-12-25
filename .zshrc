@@ -25,15 +25,20 @@ PROMPT2="%{[32m%}%_%%%{[m%} "
 alias mv="mv -i"
 alias cp="cp -i"
 alias vi="vim"
-alias clang++='clang++ -stdlib=libc++ -std=c++11'
-alias emacs="emacs-24.3"
-alias grep="egrep"
-#for python
-alias ocaml="rlwrap ocaml"
-alias sftp="rlwrap sftp"
+if (( $+commands[rlwrap] )); then
+  alias ocaml="rlwrap ocaml"
+  alias sftp="rlwrap sftp"
+fi
 
 
-alias ls="ls -G"
-export PATH=${PATH}:/usr/texbin
-export PAGER="lv"
-alias npm="npm -g"
+# GNU ls and BSD (macOS) ls enable color with different flags.
+if ls --color=auto -d . >/dev/null 2>&1; then
+  alias ls="ls --color=auto"
+else
+  alias ls="ls -G"
+fi
+if (( $+commands[lv] )); then
+  export PAGER="lv"
+else
+  export PAGER="less"
+fi
